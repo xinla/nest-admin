@@ -19,7 +19,7 @@ export class AuthGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ])
-    if (isPublic) {
+    if (isPublic || context.getType() === 'ws') {
       // 💡 See this condition
       return true
     }

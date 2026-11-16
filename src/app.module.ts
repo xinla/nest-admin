@@ -21,6 +21,7 @@ import { TasksModule } from './common/tasks/tasks.module'
 import { HttpModule } from './common/http/module'
 import { AiModule } from './modulesAi/ai/module'
 import { SystemLogModule } from './modules/systemLog/module'
+import { ChatGateway } from './modules/websocket/websocket'
 
 @Dependencies(DataSource)
 @Module({
@@ -43,6 +44,7 @@ import { SystemLogModule } from './modules/systemLog/module'
     ArticleCatalogsModule,
     AiModule,
     SystemLogModule,
+    ChatGateway,
   ],
   controllers: [AppController],
   providers: [AppService],

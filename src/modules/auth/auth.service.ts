@@ -57,7 +57,7 @@ export class AuthService {
     } catch (error) {
       let log = {
         isSuccess: BoolNum.No,
-        msg: error.message,
+        msg: error instanceof Error ? error.message : String(error),
         ...body,
       }
       await this.loginLogsService.createLog(req, log)

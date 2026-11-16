@@ -33,7 +33,16 @@ export class UsersService extends BaseService<User, CreateUserDto> {
   }
 
   async getOne(query): Promise<User | null> {
-    let res = await super.getOne({ where: query, relations: ['dept', 'roles'] }, false)
+    let res = await super.getOne(
+      {
+        where: query,
+        relations: {
+          dept: true,
+          roles: true,
+        },
+      },
+      false,
+    )
     if (!res) {
       throw new Error('用户不存在')
     }

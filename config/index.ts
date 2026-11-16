@@ -19,6 +19,10 @@ const env = {
       autoLoadEntities: true,
       // subscribers: [BaseSubscriber],
       logging: true,
+      invalidWhereValuesBehavior: {
+        null: 'ignore',
+        undefined: 'ignore',
+      },
     },
   },
   prod: {
@@ -31,6 +35,10 @@ const env = {
       database: 'nest_admin',
       synchronize: true,
       autoLoadEntities: true,
+      invalidWhereValuesBehavior: {
+        null: 'ignore',
+        undefined: 'ignore',
+      },
     },
   },
 }

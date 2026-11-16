@@ -7,6 +7,7 @@ import { GlobalExceptionsFilter } from './common/filters/GlobalExceptionsFilter'
 // import { HttpExceptionFilter } from './common/filters/httpException.filter'
 import compression from 'compression'
 import { config } from 'config'
+import { IoAdapter } from '@nestjs/platform-socket.io'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { abortOnError: false })
@@ -17,7 +18,14 @@ async function bootstrap() {
   app.enableCors()
   app.setGlobalPrefix(config.apiBase.replace(/^\//g, ''))
   app.use(compression())
-  await app.listen(3000)
+
+  // // 创建 Socket.IO 适配器
+  // const ioAdapter = new IoAdapter(app)
+
+  // // 使用 HTTP 端口同时服务 HTTP 和 WebSocket
+  // app.useWebSocketAdapter(ioAdapter)
+
+  await app.listen(3003)
 
   console.log(`
  _______                   __       _____       .___      .__
@@ -27,7 +35,7 @@ async function bootstrap() {
 \\____|__  /\\___  >____  > |__|   \\____|__  /\\____ |__|_|  /__|___|  /
         \\/     \\/     \\/                 \\/      \\/     \\/        \\/
 `)
-  console.log('localhost:3000 启动成功')
+  console.log('localhost:3003 启动成功')
 }
 bootstrap()
 
